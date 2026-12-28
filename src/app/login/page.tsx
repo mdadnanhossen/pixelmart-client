@@ -35,7 +35,7 @@ export default function LoginPage() {
 
   
   
-  // does not replay the message.
+
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const code = params.get("error");
