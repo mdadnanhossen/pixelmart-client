@@ -84,7 +84,7 @@ const handleLogin = async (e: React.FormEvent<HTMLFormElement>) => {
       return;
     }
 
-    // Every role lands on the public homepage after login. Better Auth
+    
     // invalidates its session cache on sign-in, so the Navbar picks up
     // the fresh session and offers the role-based Dashboard link
     // (Admin -> /admin, Seller -> /seller, Buyer -> /dashboard).
