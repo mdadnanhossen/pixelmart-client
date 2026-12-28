@@ -34,7 +34,7 @@ export default function LoginPage() {
   const [errorMessage, setErrorMessage] = useState("");
 
   
-  // then clean the URL so a refresh
+  
   // does not replay the message.
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
