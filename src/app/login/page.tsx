@@ -33,7 +33,7 @@ export default function LoginPage() {
   const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
 
-  //  and callback errors come back as ?error= on the
+  //  errors come back as ?error= on the
   // redirect to this page. Read them once, then clean the URL so a refresh
   // does not replay the message.
   useEffect(() => {
