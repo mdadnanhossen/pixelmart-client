@@ -1,36 +1,162 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PixelMart — Digital Product Marketplace
 
-## Getting Started
+A modern digital marketplace where users can discover, purchase, and sell digital products through a clean and user-friendly platform.
 
-First, run the development server:
+## 🌐 Live Demo
+
+**Live Website:** https://pixelmart-client-flame-three.vercel.app/
+
+**Backend API:** https://pixelmart-server-nine.vercel.app/
+
+## ✨ Features
+
+- Modern and responsive user interface.
+- User authentication and registration.
+- Google OAuth authentication.
+- Role-based access for Buyers, Sellers, and Admins.
+- Browse and explore digital products.
+- Product search and category filtering.
+- Product details and preview images.
+- Shopping cart management.
+- Seller application and store management.
+- Product creation and management for sellers.
+- Admin dashboard and management interface.
+- Checkout and payment integration architecture.
+- Order success page.
+- Responsive layouts for desktop, tablet, and mobile devices.
+
+## 🛠️ Technology Stack
+
+- **Framework:** Next.js (App Router)
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS
+- **UI Components:** shadcn/ui
+- **Icons:** Lucide React
+- **Authentication:** Better Auth
+- **Notifications:** Sonner
+- **Deployment:** Vercel
+
+## 📁 Project Structure
+
+```text
+pixelmart-client/
+├── public/
+├── src/
+│   ├── app/
+│   │   ├── admin/
+│   │   ├── seller/
+│   │   ├── dashboard/
+│   │   ├── products/
+│   │   ├── categories/
+│   │   ├── cart/
+│   │   ├── checkout/
+│   │   ├── login/
+│   │   └── register/
+│   ├── components/
+│   ├── hooks/
+│   ├── lib/
+│   └── services/
+├── .env.local
+├── next.config.ts
+├── package.json
+└── README.md
+```
+
+## ⚙️ Installation & Setup
+
+### 1. Clone the repository
+
+```bash
+git clone YOUR_CLIENT_REPOSITORY_URL
+cd pixelmart-client
+```
+
+### 2. Install dependencies
+
+```bash
+npm install
+```
+
+### 3. Configure environment variables
+
+Create a `.env.local` file in the project root:
+
+```env
+NEXT_PUBLIC_API_URL=http://localhost:5000
+```
+
+For production, use your deployed backend URL:
+
+```env
+NEXT_PUBLIC_API_URL=https://pixelmart-server-nine.vercel.app
+```
+
+### 4. Run the development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000 in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 5. Build for production
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+```
 
-## Learn More
+## 🔐 Authentication
 
-To learn more about Next.js, take a look at the following resources:
+PixelMart uses Better Auth for authentication.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Supported authentication methods:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Email and password.
+- Google OAuth.
 
-## Deploy on Vercel
+The platform implements role-based access for Buyers, Sellers, and Admins.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 🚀 Deployment
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The frontend is deployed on Vercel.
+
+Production URL:
+
+https://pixelmart-client-flame-three.vercel.app/
+
+Configure the `NEXT_PUBLIC_API_URL` environment variable in Vercel before building the production deployment.
+
+## 🔗 Backend Integration
+
+The frontend communicates with the PixelMart Express API.
+
+API Base URL:
+
+```text
+https://pixelmart-server-nine.vercel.app
+```
+
+API routes are organized under:
+
+```text
+/api/v1
+```
+
+Authentication endpoints are provided through:
+
+```text
+/api/auth
+```
+
+## 👨‍💻 Author
+
+**Md Adnan Hossen**
+
+- GitHub: https://github.com/mdadnanhossen
+- LinkedIn: https://www.linkedin.com/in/adnan35/
+
+---
+
+<p align="center">
+  Built with ❤️ for the digital creator community.
+</p>
