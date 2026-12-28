@@ -8,7 +8,6 @@ import {
   Star,
   Heart,
   ShoppingBag,
-  Loader2,
   PackageOpen,
   RotateCw,
 } from "lucide-react";
@@ -20,6 +19,7 @@ import {
   type ProductSeller,
 } from "@/services/product.service";
 import ProductThumbnail from "@/components/products/product-thumbnail";
+import { getApiErrorMessage } from "@/lib/api";
 
 const gradients = [
   "bg-gradient-to-br from-violet-500 via-indigo-500 to-blue-600",
@@ -60,11 +60,7 @@ const FeaturedProducts = () => {
         }
       } catch (err) {
         if (active) {
-          setError(
-            err instanceof Error
-              ? err.message
-              : "Failed to load featured products."
-          );
+          setError(getApiErrorMessage(err, "Failed to load featured products."));
         }
       } finally {
         if (active) {

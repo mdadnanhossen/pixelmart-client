@@ -1,8 +1,18 @@
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL ?? "";
 
-if (!API_BASE_URL) {
-  throw new Error("NEXT_PUBLIC_API_URL is not configured.");
+/**
+ * Resolved lazily so importing this module (e.g. during Next.js prerendering)
+ * never throws. A missing env var only fails when a request is actually made,
+ * which keeps `next build` from crashing on pages like /cart.
+ */
+function getApiBaseUrl(): string {
+  if (!API_BASE_URL) {
+    throw new Error(
+      "NEXT_PUBLIC_API_URL is not configured. Set it in .env.local for development and in your Vercel project's environment variables for production, then redeploy."
+    );
+  }
+  return API_BASE_URL;
 }
 
 export interface ApiResponse<T> {
@@ -38,7 +48,7 @@ export async function apiRequest<T>(
   const { params, headers, ...fetchOptions } = options;
 
   const url = new URL(
-    `${API_BASE_URL.replace(/\/$/, "")}/${endpoint.replace(/^\//, "")}`
+    `${getApiBaseUrl().replace(/\/$/, "")}/${endpoint.replace(/^\//, "")}`
   );
 
   if (params) {
@@ -92,6 +102,10 @@ export function getApiErrorMessage(
       if (messages.length > 0) return messages.join(" ");
     }
     return error.message || fallback;
+  }
+
+  if (error instanceof TypeError && /failed to fetch/i.test(error.message)) {
+    return "Could not reach the server. Check your connection and try again.";
   }
 
   if (error instanceof Error && error.message) return error.message;
