@@ -33,7 +33,7 @@ export default function LoginPage() {
   const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
 
-  // OAuth cancellation and callback errors come back as ?error= on the
+  //  cancellation and callback errors come back as ?error= on the
   // redirect to this page. Read them once, then clean the URL so a refresh
   // does not replay the message.
   useEffect(() => {
